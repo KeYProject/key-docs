@@ -23,6 +23,8 @@ interactive proving:
   reusing previously completed proofs.
 - **[Proof Slicing](proof-slicing/)** — analyze which proof steps were
   actually necessary and derive a smaller proof.
+- **[Universe Rules](universe-rules/)** — prove contracts with Universe 
+  Types and an external type checker instead of Dynamic Frames.
 
 Most of these features are implemented as *GUI extensions*; developers can
 add their own — see [GUI extensions](../../devel/extending/gui-extensions/) in the
