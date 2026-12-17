@@ -1,4 +1,5 @@
 ---
+title: "Universe Rules"
 author: "Daniel Grévent"
 date_label: "December 2026"
 approved: Wolfram Pfeifer and Daniel Grévent
@@ -10,9 +11,10 @@ The _Universe rules_ allow the user to specify memory contracts differently than
 dynamic frames, which is some cases may prove to be easier to reason about. It is 
 particularly suited to problems involving hierarchical data structures such as trees. 
 
-!!! note
-    Currently the Universe Type Annotations on arrays, are type checked and can 
-    be loaded in KeY, but cannot be used in proofs, as there are no rules for them.
+{{< callout type="note" >}}
+Currently the Universe Type Annotations on arrays, are type checked and can 
+be loaded in KeY, but cannot be used in proofs, as there are no rules for them.
+{{< /callout >}}
 
 ## Strict Universe Type System
 The rules depend on the Strict Universe Type system (called (UT)$_s$ in the rest of the document), 
@@ -21,7 +23,7 @@ that never changes during the object's lifetime. In the diagram above, the nodes
 objects and the arrows represent references to objects. The boxes that are under certain 
 objects contain all objects that they transitively own.
 
-![Universe Types](./types.svg){ style="width: 400px; display: block; margin: 0 auto;" }
+<img src="./types.svg" alt="Universe Types" width="400">
 
 To guarantee that the ownership relation is never invalidated, it is not allowed 
 to have arbitrary references to objects. Instead, the Type system includes multiple 
@@ -34,8 +36,10 @@ object and the object pointed to. The supported kinds of references are:
 * *$\color{#8080FF}{\text{payload}}$*: There is no ownership relation, but `this`
     cannot do anything with this reference, except check for equality (blue in the diagram).
 
-!!! note 
-    (UT)$_s$ is an extension of the [Universe Type System](https://pm.inf.ethz.ch/publications/DietlDrossopoulouMueller07a.pdf).
+
+{{< callout type="note" >}}
+(UT)$_s$ is an extension of the [Universe Type System](https://pm.inf.ethz.ch/publications/DietlDrossopoulouMueller07a.pdf).
+{{< /callout >}}
 
 ### Universe Type Checker
 There is a [Type Checker](https://github.com/PiIsRational/universe) implementation for 
@@ -78,7 +82,7 @@ Now, we would like to look at the diagram below. Here objects are still represen
 but the ownership relation is directly represented by the edges going from one node to the node 
 below it. 
 
-![Universe Theory](./theory.svg){ style="width: 400px; display: block; margin: 0 auto;" }
+<img src="./theory.svg" alt="Universe Theory" width="400">
 
 We would like to exemplify the `dominates` and the `undom` predicates in relation to 
 $\color{#80BFBF}{o_8}$. Here, the objects that are dominated by $\color{#80BFBF}{o_8}$ are the 
@@ -109,7 +113,7 @@ In the figure, the text in $\color{#8080FF}{\text{blue}}$ corresponds to the new
 smileys represent steps done by the user, the cogs symbolize steps done by a program and 
 the KeY logo is used for steps done in KeY.
 
-![Universe Theory](./workflow.svg){ style="width: 800px; display: block; margin: 0 auto;" }
+<img src="./workflow.svg" alt="Workflow" width="800">
 
 Note that the universe rules are part of KeY and nothing specific needs to be done to use them.
 
