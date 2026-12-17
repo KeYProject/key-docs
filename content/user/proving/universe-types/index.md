@@ -1,6 +1,6 @@
 ---
 author: "Daniel Grévent"
-date: "December 2026"
+date_label: "December 2026"
 approved: Wolfram Pfeifer and Daniel Grévent
 ---
 
@@ -8,15 +8,15 @@ approved: Wolfram Pfeifer and Daniel Grévent
 
 The _Universe rules_ allow the user to specify memory contracts differently than with 
 dynamic frames, which is some cases may prove to be easier to reason about. It is 
-particularly suited to problems involving hierarchical data structures. 
+particularly suited to problems involving hierarchical data structures such as trees. 
 
 !!! note
-    Currently the Universe Type Annotations on arrays, are typechecked and can 
+    Currently the Universe Type Annotations on arrays, are type checked and can 
     be loaded in KeY, but cannot be used in proofs, as there are no rules for them.
 
 ## Strict Universe Type System
 The rules depend on the Strict Universe Type system (called (UT)$_s$ in the rest of the document), 
-which is an ownership type system for Java. In (UT)$_s$, each object has a unique owner, 
+which is an ownership type system for Java. In (UT)$_s$ each object has a unique owner, 
 that never changes during the object's lifetime. In the diagram above, the nodes represent 
 objects and the arrows represent references to objects. The boxes that are under certain 
 objects contain all objects that they transitively own.
@@ -25,7 +25,7 @@ objects contain all objects that they transitively own.
 
 To guarantee that the ownership relation is never invalidated, it is not allowed 
 to have arbitrary references to objects. Instead, the Type system includes multiple 
-kind of references, which specify the ownership relation between the pointing 
+kind of references which specify the ownership relation between the pointing 
 object and the object pointed to. The supported kinds of references are:
 
 * *$\color{#FFBF80}{\text{rep}}$*: `this` owns the other object (orange in the diagram).
@@ -34,12 +34,12 @@ object and the object pointed to. The supported kinds of references are:
 * *$\color{#8080FF}{\text{payload}}$*: There is no ownership relation, but `this`
     cannot do anything with this reference, except check for equality (blue in the diagram).
 
+!!! note 
+    (UT)$_s$ is an extension of the [Universe Type System](https://pm.inf.ethz.ch/publications/DietlDrossopoulouMueller07a.pdf).
 
 ### Universe Type Checker
 There is a [Type Checker](https://github.com/PiIsRational/universe) implementation for 
-(UT)$_s$, which supports all reference types listed above. 
-
-The reference kind is 
+(UT)$_s$, which supports all reference types listed above. The reference kind is 
 written using Java Annotations. So a small example of the type system in use would be:
 ```java
 import universe.qual.*;
@@ -59,8 +59,8 @@ are only needed by the type checker and should not be used.
 
 #### RepOnly
 The Type checker also has support for the `@RepOnly` annotation. It can be added to 
-methods (Similarly to `@Pure`) and means that the method does not access any _peer_ objects. 
-Practically, this means that methods with the `@RepOnly` annotation can only access _rep_ objects,
+methods (similarly to `@Pure`) and means that the method does not access any _peer_ objects. 
+Practically this means that methods with the `@RepOnly` annotation can only access _rep_ objects,
 `this` and can only call `@RepOnly` methods on `this`.
 
 ## Universe Theory
@@ -68,9 +68,9 @@ The Universe Rules make use of the ownership relation expressed by the Java Anno
 to reason about the objects on the heap. The following constructions are used to track 
 the ownership relation between objects:
 
-* `owner(Object) -> Object`: the function mapping an object to its owner
+* `owner(Object) -> Object`: the function mapping an object to its owner.
 * `dominates(Object, Object)`: the first object transitively owns the second object 
-    (similar to a *dom* reference)
+    (similar to a *dom* reference).
 * `undom(Object, Object)`: neither object dominates the other, which means that they 
     cannot access each other through _rep_, _peer_ or _dom_ references.
 
@@ -90,9 +90,10 @@ This leaves all objects coloured in $\color{#8080FF}{\text{blue}}$, which neithe
 are dominated by $\color{#80BFBF}{o_8}$. These are the objects, that are undom to $\color{#80BFBF}{o_8}$.
 
 To help with heap reasoning there is also a function that maps every object to a generic footprint
-called `createdRepfp(Heap, Object) -> LocSet`. The location set mapped to and object contains itself 
-and all dominated and created locations. This footprint has the advantage, that disjointness is very 
-simple to show, since two `createdRepfp`s are disjoint iff the two objects they come from are _undom_.
+called `createdRepfp(Heap, Object) -> LocSet`. The location corresponding to an object contains itself 
+and all dominated and created locations in relation to the object. This footprint has the advantage, 
+that disjointness is very simple to show, since two `createdRepfp`s are disjoint iff the two objects 
+they come from are _undom_.
 
 ### RepOnly
 The methods with `@RepOnly` annotations can only access objects in `repfp`, which is the superset of 
@@ -110,13 +111,15 @@ the KeY logo is used for steps done in KeY.
 
 ![Universe Theory](./workflow.svg){ style="width: 800px; display: block; margin: 0 auto;" }
 
+Note that the universe rules are part of KeY and nothing specific needs to be done to use them.
+
 ### Tree
 We want to exemplify the workflow shown above with the following `Tree` data structure. Since 
-a `Tree` should be free of cycles, we can make the left and right references _rep_. We still need 
+a tree should be free of cycles we can make the left and right references _rep_. We still need 
 the invariant that `left != right`, since _rep_ references may alias. Additionally, we make 
-`createdRepfp` accessible to the invariant which is correct, since there are no `peer` references 
+`createdRepfp` accessible to the invariant which is correct, since there are no _peer_ references 
 in `Tree`. The main invariant for `Tree`, is that it matches the field `t`, which is an ADT 
-version of the `Tree`.
+version of the tree.
 ```java
 import universe.qual.Rep;
 import universe.qual.RepOnly;
@@ -141,7 +144,7 @@ class Tree {
 }
 ```
 
-Now we port our attention to the following procedure which, given an integer, 
+Now we port our attention to the following procedure which given an integer, 
 returns true iff there is a node in the tree that contains this integer. In 
 the specification, we simply require that the output matches the equivalent 
 definition for the ADT. Since this is a recursive method, we need a `measured_by`
@@ -165,11 +168,11 @@ public boolean contains(int v) {
 ```
 
 This example, including additional methods, is distributed with KeY and can be 
-viewed [here]().
+viewed [here](https://github.com/KeYProject/key/tree/main/key.ui/examples/universe/tree).
 
 ### Cell
 Now we port our attention to the following `Cell` data structure. Note that 
-we use the _payload_ references here, since they allow the use of arbitrary 
+we use the _payload_ references here since they allow the use of arbitrary 
 objects without a constraint on their ownership. 
 ```java
 import universe.qual.Payload;
@@ -196,15 +199,17 @@ public class Cell {
     public void set(@Payload Object v) { /* ... */ }
 }
 ```
-The obvious problem of _payload_ references, is that they cannot be casted 
+The obvious problem of _payload_ references is that they cannot be casted 
 back to a useful reference type. This, however, can still by accomplished by 
 using generics like such:
 ```java
 class Cell<T extends @Payload Object> { /* ... */ }
 ```
 In this case, one could create a `Cell<@Rep Object>` and use it normally, 
-even if inside the cell the ownership is not tracked. Here we are interested 
-at proving the following method,
+even if inside the cell the ownership is not tracked. One would have to 
+typecheck the cell example with the generics and afterward remove them 
+in a sound way. In the example we stay in the simple case without generics.
+Now we are interested in proving the following method,
 ```java
 /*@ normal_behaviour 
   @ requires c1 != c2;
@@ -220,4 +225,5 @@ public void use(@Rep UniverseCell c1, @Rep UniverseCell c2) {
 ```
 where `a`, `b` and `c` are some objects. We can see that the specification of 
 the method and the Cell is very similar to that of the tree. Here again this example, 
-including additional methods is distributed with KeY and can be viewed [here](TODO).
+including additional methods is distributed with KeY and can be viewed 
+[here](https://github.com/KeYProject/key/tree/main/key.ui/examples/universe/cell).
