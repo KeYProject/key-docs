@@ -1,15 +1,14 @@
 ---
 title: "Isabelle Translation"
-weight: 10
+weight: 20
 author: "Nils Buchholz"
 date_label: "February 2025"
-valid_for: "a future release of KeY based on KeY 2.12.3"
+valid_for: "KeY 3.0 or later"
+approved: Wolfram Pfeifer, 2026-12-18
 ---
 
-{{< callout type="info" >}}
-This note describes the new *Isabelle Translation* extension in KeY 2.12.3
-When enabled it can be used to translate sequents to Isabelle and automatically search for proofs using Isabelle
-{{< /callout >}}
+From version 3.0, KeY features an *Isabelle Translation* extension.
+When enabled it can be used to translate sequents to Isabelle and automatically search for proofs using Isabelle.
 
 ## Overview
 

@@ -1,6 +1,6 @@
 ---
 title: "Treatment of Final Fields"
-weight: 95
+weight: 90
 ---
 
 {{< callout type="info" title="In short" >}}

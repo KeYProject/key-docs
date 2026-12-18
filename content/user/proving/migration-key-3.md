@@ -1,6 +1,6 @@
 ---
 title: "Migrating from KeY 2 to KeY 3"
-weight: 95
+weight: 100
 date: 2026-07-15
 date_label: "July 2026"
 valid_for: "KeY-3.0.0"

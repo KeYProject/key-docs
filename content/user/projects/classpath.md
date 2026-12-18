@@ -1,6 +1,7 @@
 ---
 title: "The Classpath Directive"
 weight: 10
+approved: Wolfram Pfeifer, 2026-12-18
 ---
 
 The `classpath` directive allows to include library code into a KeY

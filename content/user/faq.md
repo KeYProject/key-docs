@@ -1,6 +1,7 @@
 ---
-title: "9. FAQ"
+title: "8. FAQ"
 weight: 90
+approved: Wolfram Pfeifer, 2026-12-18
 ---
 
 ## I get parsing errors that have nothing to do with the Java file I tried to load in KeY.
