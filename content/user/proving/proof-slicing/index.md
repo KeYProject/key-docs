@@ -8,14 +8,8 @@ updated: "June 2026"
 approved: wp 2026-06-19
 ---
 
-{{< callout type="info" >}}
-This note describes the *Proof Slicing* extension available since KeY 2.12.0.
-It allows reducing the size of finished proofs by
-removing proof steps that are not necessary to close the proof.
-
-This feature is available if the extension is activated in the settings.
-{{< /callout >}}
-
+The *Proof Slicing* extension is available starting from KeY 2.12.0.
+It allows reducing the size of finished proofs by removing proof steps that are not necessary to close the proof.
 
 ## Overview
 

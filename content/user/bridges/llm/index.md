@@ -1,6 +1,6 @@
 ---
 title: "LLM Support"
-weight: 20
+weight: 30
 author: "Alexander Weigl"
 date_label: "November 2026"
 ---

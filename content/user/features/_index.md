@@ -1,5 +1,5 @@
 ---
-title: "8. Supported Language Features"
+title: "7. Supported Language Features"
 weight: 80
 approved: none
 ---

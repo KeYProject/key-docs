@@ -7,16 +7,14 @@ valid_for: "KeY-2.12.0"
 approved: mu 2026-06-19
 ---
 
-{{< callout type="info" >}}
-This note describes the new *Proof Caching* functionality in KeY 2.12.
-It allows reusing parts of earlier proofs when performing another proof.
-{{< /callout >}}
-
+Starting from version 2.12.0, KeY features *Proof Caching* functionality, which allows reusing parts of earlier proofs (or even branches closed earlier) during proof search.
+The main use case is iterative specification refinement.
+For instance, if the user finds out that another postcondition needs to be added to a method contract, but the previous contract was already proven, these closed branches can be transferred from the previous proof.
 
 ## Overview
 
 The *Proof Caching* functionality allows reusing previous proofs when creating a new proof.
-More precisely, it allows you to close a branch of the proof by "reference" to an already closed branch in another proof.
+More precisely, it allows you to close a branch of the proof by "reference" to an already closed branch in another (or the same) proof.
 
 ![tree with cached goals](./ProofCachingTree.png)
 
